@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A letter for Kezziah ♡</title>
+<meta name="claude:search" content="A bridesmaid proposal invitation shown as a clickable envelope. Opening it reveals a heartfelt letter, then the question asking Kezziah to be a bridesmaid with Yes and No buttons and a congratulations message. Powder blue, silver gray and rust orange look, similar to a digital wedding proposal card.">
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#d6eaf4;--bg2:#e9edf0;--ink:#3b4650;--accent:#b7410e;--paper:#fbfcfd;--env:#b0d4e3;--env2:#c0c6cc;--shadow:rgba(70,90,110,.3);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1e2a33;--bg2:#161d23;--ink:#e4ebf0;--accent:#e07a3f;--paper:#2a3641;--env:#5f8aa0;--env2:#7d868e;--shadow:rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--bg1:#1e2a33;--bg2:#161d23;--ink:#e4ebf0;--accent:#e07a3f;--paper:#2a3641;--env:#5f8aa0;--env2:#7d868e;--shadow:rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);font-family:'Lora',Georgia,serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow-x:hidden}
+.petal{position:fixed;top:-30px;font-size:22px;opacity:.7;animation:fall linear infinite;pointer-events:none;z-index:0}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#stage{position:relative;z-index:1;text-align:center;width:100%;max-width:340px}
+.hint{font-family:'Parisienne',cursive;font-size:30px;margin-bottom:18px;color:var(--accent)}
+.envelope{position:relative;width:300px;max-width:100%;height:200px;margin:0 auto;cursor:pointer;background:var(--env);border-radius:6px;box-shadow:0 12px 28px var(--shadow);transition:transform .3s,opacity .6s;animation:bob 2.5s ease-in-out infinite}
+.envelope:hover{transform:scale(1.04)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.flap{position:absolute;top:0;left:0;width:100%;height:110px;background:var(--env2);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:3}
+.front{position:absolute;inset:0;background:var(--env);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2;border-radius:6px}
+.seal{position:absolute;top:84px;left:50%;transform:translateX(-50%);font-size:34px;z-index:4;transition:opacity .3s}
+.envelope.open{animation:none;opacity:0;transform:scale(.9) translateY(30px)}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .seal{opacity:0}
+#letter{display:none;position:relative;z-index:1;width:100%;max-width:560px;background:var(--paper);border-radius:14px;padding:30px 24px;box-shadow:0 14px 34px var(--shadow);text-align:left;line-height:1.7;font-size:16px;border-top:6px solid var(--accent);animation:rise .9s ease}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.95)}}
+#letter p{margin:0 0 14px}
+.to,.from{font-family:'Parisienne',cursive;font-size:32px;color:var(--accent)}
+.q{text-align:center;font-family:'Parisienne',cursive;font-weight:400;font-size:34px;line-height:1;color:var(--accent);margin:22px 0 10px}
+.btns{display:flex;justify-content:center;align-items:center;gap:16px;min-height:120px;flex-wrap:wrap;margin:8px 0 16px}
+button{font-family:inherit;font-weight:600;border:0;border-radius:999px;cursor:pointer;transition:transform .25s,font-size .25s,padding .25s}
+#yes{background:var(--accent);color:#fff;padding:12px 30px;font-size:18px;box-shadow:0 6px 16px var(--shadow)}
+#no{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:10px 24px;font-size:16px}
+.hl{color:var(--accent);font-style:italic;font-weight:600}.sig{text-align:right;line-height:1.1}
+.overlay{position:fixed;inset:0;background:rgba(25,35,45,.65);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.overlay.show{display:flex}
+.card{background:var(--paper);color:var(--ink);max-width:460px;width:100%;max-height:85vh;overflow:auto;border-radius:16px;padding:26px 22px;text-align:left;animation:rise .6s}
+.card h2{font-family:'Parisienne',cursive;color:var(--accent);font-size:36px;margin:0 0 4px;text-align:center}
+.card .sub{text-align:center;margin:0 0 14px;font-family:'Parisienne',cursive;font-size:22px;opacity:.9}
+.card ol{padding-left:20px;margin:0 0 14px;line-height:1.6;font-size:15px}
+.card li{margin-bottom:8px}
+.card p{font-size:15px;line-height:1.6;margin:0 0 8px}.card .t{font-family:'Parisienne',cursive;font-weight:400;font-size:25px;margin-top:14px;color:var(--accent)}.card hr{border:0;border-top:1px dashed var(--accent);margin:16px 0}.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border-radius:12px;border:2px solid var(--accent);background:transparent;color:var(--ink);padding:12px 14px;font-size:15px;margin-bottom:10px}.opt:hover{background:var(--accent);color:#fff}.box{font-size:20px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="hint">You’ve got a letter 💌</div>
+  <div class="envelope" id="env" role="button" tabindex="0" aria-label="Open the envelope">
+    <div class="flap"></div><div class="front"></div><div class="seal">🌸</div>
+  </div>
+  <p style="margin-top:22px;font-size:14px;opacity:.75">Tap the envelope to open</p>
+</div>
+
+<div id="letter">
+  <p class="to">To my Kezziah, ♡</p>
+  <p>You know, I don’t think I’ve ever really told you how I see you, but I hope you know that I consider you my little sister. And honestly, I’m really happy that I get to have you in my life.</p>
+  <p>When your mommy made me feel that I was one of her own daughters, it automatically felt like I gained one more little sister, and that’s you! ♡ But please don’t ever think that I love you just because your mommy loves me, okay? I love you because you’re YOU. <span class="hl">I’m thankful that your mommy made me feel that kind of love because, in the process, I got to find another sister in you.</span> And that’s something I’ll always be grateful for.</p>
+  <p>There’s also something about you that I genuinely admire. I appreciate the way you are as your mommy’s daughter. The way you love and value her is something I notice and something I’d love to learn from and take as an example. I hope you know how special that is to me.</p>
+  <p>I also want to thank you for the times you come to me whenever things feel a little too heavy. Please know that you don’t always have to explain yourself, find the right words, or even talk when you’re with me. You can simply come, sit beside me, and be there. That’s okay. I appreciate those moments because, in your own little way, you’re showing me that you trust me enough to be your ate. And I hope you never feel that you have to carry everything on your own. You always have a sister in me.</p>
+  <p>And here’s something funny: whenever I think of Juris, I think of you, too. And whenever I think of you, Juris is never too far behind. HAHAHA! It’s almost like you two come as a package deal in my mind. But seriously, both of you hold a special place in my heart.</p>
+  <p>Of course, I can’t forget all our memories! You’ve been there since our first dates with Kuya Venz, even during those times when we literally had nothing planned. Just the usual tambay, random trips, and moments when we didn’t even know what we were doing. HAHAHA! Thank you for the plans that pushed through, and especially for the plans that got canceled. At least we have memories of planning them! Char! But really, I treasure even those ordinary moments with you.</p>
+  <p>Now, I also want you to know that it’s not just me who appreciates you. Kuya Venz does, too. We’ve talked about the people we want to have beside us on our wedding day, and he also sees you as someone special — someone he considers my younger sister, too. So this isn’t just an invitation coming from me. It’s something we both genuinely want.</p>
+  <p>You know how much I enjoy being a bridesmaid for my other ates? I love the feeling of being included, being trusted, and being part of something so special in someone’s life. And this time, I want you to experience that same happiness. I want you to have those memories, enjoy the preparations, and feel how special it is to be part of a wedding.</p>
+  <p>And here’s the thing: maybe you thought you were only invited to attend our wedding, but little did you know, we had something more in mind for you. You’re not just invited to witness our special day. We want you to be part of it.</p>
+  <p>So, my Kezziah, I have one very important question...</p>
+  <div class="q">Kezziah, will you be my bridesmaid? ♡</div>
+  <div class="btns">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No</button>
+  </div>
+  <p>I’d be so happy to have you beside me as I begin this new chapter with Kuya Venz. You’re not just someone I want in my wedding entourage. You’re someone I genuinely want to share this milestone with.</p>
+  <p>Here’s to more random tambays, spontaneous plans, canceled plans (HAHAHA!), chikahan, and sister moments — even after I’m married.</p>
+  <p>Love you, little sister!</p>
+  <p class="sig from">Love,<br>Your Ate Pau ♡</p>
+</div>
+
+<div class="overlay" id="terms">
+  <div class="card" style="text-align:center">
+    <h2>Congratulations! ♡</h2>
+    <p class="t">You’re officially my bridesmaid!</p>
+    <p>No backing out, Kezziah! HAHAHA. I love you! Thank you for being part of this special chapter of our lives. ♡</p>
+    <button class="opt" id="close" style="justify-content:center">Close</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var env=document.getElementById('env'),stage=document.getElementById('stage'),letter=document.getElementById('letter');
+  var yes=document.getElementById('yes'),no=document.getElementById('no'),terms=document.getElementById('terms');
+  for(var i=0;i<14;i++){var p=document.createElement('div');p.className='petal';p.textContent=i%2?'🌼':'🍂';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(8+Math.random()*8)+'s';p.style.animationDelay=(-Math.random()*10)+'s';document.body.appendChild(p);}
+  function openEnv(){
+    env.classList.add('open');
+    setTimeout(function(){stage.style.display='none';letter.style.display='block';window.scrollTo(0,0);},800);
+  }
+  env.addEventListener('click',openEnv);
+  env.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv();}});
+  var swapped=false;
+  no.addEventListener('click',function(){
+    if(!swapped){swapped=true;no.textContent='Yes 💖';no.style.background='var(--accent)';no.style.color='#fff';no.style.border='0';no.style.padding='12px 30px';no.style.fontSize='18px';no.style.boxShadow='0 6px 16px var(--shadow)';}
+    else{terms.classList.add('show');}
+  });
+  yes.addEventListener('click',function(){terms.classList.add('show');});
+  document.getElementById('close').addEventListener('click',function(){
+    terms.classList.remove('show');
+    yes.textContent='Yes! ♡';no.style.display='none';
+  });
+})();
+</script>
+</body>
+</html>
