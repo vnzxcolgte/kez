@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A letter for Kezziah ♡</title>
-<meta name="claude:search" content="A bridesmaid proposal invitation shown as a clickable envelope. Opening it reveals a heartfelt letter, then the question asking Kezziah to be a bridesmaid with Yes and No buttons and a congratulations message. Powder blue, silver gray and rust orange look, similar to a digital wedding proposal card.">
+<meta name="claude:search" content="A bridesmaid proposal invitation shown as a clickable envelope. Opening it reveals a heartfelt letter, then the question asking Kezziah to be a bridesmaid with Yes and No buttons, a playful bridesmaid contract to accept, and a congratulations message. Powder blue, silver gray and rust orange look, similar to a digital wedding proposal card.">
 <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Lora:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg1:#d6eaf4;--bg2:#e9edf0;--ink:#3b4650;--accent:#b7410e;--paper:#fbfcfd;--env:#b0d4e3;--env2:#c0c6cc;--shadow:rgba(70,90,110,.3);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -79,11 +79,41 @@ button{font-family:inherit;font-weight:600;border:0;border-radius:999px;cursor:p
 </div>
 
 <div class="overlay" id="terms">
-  <div class="card" style="text-align:center">
-    <h2>Congratulations! ♡</h2>
-    <p class="t">You’re officially my bridesmaid!</p>
-    <p>No backing out, Kezziah! HAHAHA. I love you! Thank you for being part of this special chapter of our lives. ♡</p>
-    <button class="opt" id="close" style="justify-content:center">Close</button>
+  <div class="card">
+    <div id="contract">
+    <h2>♡ The official bridesmaid contract ♡</h2>
+    <p class="sub">Kezziah edition</p>
+    <p>Congratulations, Kezziah! By clicking YES, you officially agree to the following terms and conditions. Please read carefully before signing your life away. HAHAHA!</p>
+    <p class="t">1. Favorite ate privilege</p>
+    <p>For the next four months (until April), I must remain your favorite ate. The ranking shall be strictly observed:</p>
+    <ol><li>Ate Pau (obviously, no explanations needed)</li><li>Ate Vanessa</li><li>Ate Hazel</li><li>All other ates</li></ol>
+    <p>Please remember that this arrangement is only for FOUR MONTHS. HAHAHA! My position is non-transferable, non-negotiable, and cannot be challenged during this period. Thank you! ♡</p>
+    <p class="t">2. Personal bridesmaid expenses</p>
+    <p>You shall be responsible for your own makeup and gown expenses. Unfortunately, being my favorite bridesmaid does not come with a sponsored glam team. Char! Please prepare accordingly. ♡</p>
+    <p class="t">3. Full support is required</p>
+    <p>Full support is highly appreciated and expected, especially when it comes to wedding preparations, DIY projects, brainstorming, and other little tasks that may suddenly come up. Your creativity, ideas, and helping hands are very much welcome!</p>
+    <p class="t">4. Availability is a must</p>
+    <p>Please be available whenever I need you, especially during important preparations and activities. Of course, reasonable adjustments are understood, but please do your best to be there for your ate!</p>
+    <p class="t">5. Group chat responsibilities</p>
+    <p>If we create a bridesmaids’ group chat, please DO NOT MUTE IT. Important announcements, random questions, updates, and sudden wedding-related chikas may appear at any time. Please cooperate. HAHAHA!</p>
+    <p class="t">6. Opinion privilege (and responsibility)</p>
+    <p>From now until April 4, please be generous with your opinions whenever I ask for them. Whether it’s about decorations, colors, dresses, flowers, or the smallest details, I need your honest thoughts. Please don’t leave your ate hanging with a simple “kahit ano” response. I need actual opinions! HAHAHA!</p>
+    <p class="t">7. Lifetime love and friendship agreement</p>
+    <p>You are required to love your ate forever. No expiration date, no cancellation, and no changing of terms after the wedding.</p>
+    <p>And lastly, please don’t change! Even when Kuya Venz and I are already married, I hope you’ll still join us for our little chikahan, random gala, bonding moments, and spontaneous plans. Marriage may change my civil status, but it doesn’t mean you’ll lose your ate or our friendship.</p>
+    <hr>
+    <p class="t">Agreement and acceptance</p>
+    <p>By clicking YES, you acknowledge that you have read, understood, and willingly accepted all the terms and conditions stated above.</p>
+    <p>Failure to comply may result in additional chikas, reminders, and an endless supply of “Kezziah, may favor ako!” HAHAHA!</p>
+    <p>Signed with love,<br><em>Your future Mrs. Venz,<br>Ate Pau ♡</em></p>
+    <div id="opts"><button class="opt"><span class="box">☐</span> YES, I ACCEPT! ♡</button></div>
+    </div>
+    <div id="done" style="display:none;text-align:center">
+      <h2>Congratulations! ♡</h2>
+      <p class="t">You’re officially my bridesmaid!</p>
+      <p>No backing out, Kezziah! HAHAHA. I love you! Thank you for being part of this special chapter of our lives. ♡</p>
+      <button class="opt" id="close" style="justify-content:center">Close</button>
+    </div>
   </div>
 </div>
 
@@ -104,10 +134,14 @@ button{font-family:inherit;font-weight:600;border:0;border-radius:999px;cursor:p
     else{terms.classList.add('show');}
   });
   yes.addEventListener('click',function(){terms.classList.add('show');});
-  document.getElementById('close').addEventListener('click',function(){
-    terms.classList.remove('show');
+  document.getElementById('opts').addEventListener('click',function(e){
+    if(!e.target.closest('.opt'))return;
+    document.getElementById('contract').style.display='none';
+    document.getElementById('done').style.display='block';
+    terms.querySelector('.card').scrollTop=0;
     yes.textContent='Yes! ♡';no.style.display='none';
   });
+  document.getElementById('close').addEventListener('click',function(){terms.classList.remove('show');});
 })();
 </script>
 </body>
